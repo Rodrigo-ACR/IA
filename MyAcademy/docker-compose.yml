@@ -1,0 +1,17 @@
+services:
+  my-academy:
+    build: .
+    image: my-academy:1.0
+    container_name: my-academy
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env            # las claves se leen aqui, NO se copian dentro de la imagen
+    volumes:
+      - ./logs:/app/logs        # registros de observabilidad (persisten)
+      - ./salidas:/app/salidas  # PDF generados (persisten)
+      # Google Drive: se comparten con el contenedor sin meterlos en la imagen.
+      # Antes de usar Docker, conecta Drive UNA vez con "python app.py" para crear token.json.
+      - ./credentials.json:/app/credentials.json:ro
+      - ./token.json:/app/token.json
+    restart: unless-stopped
